@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 1: Integers - Getting Started Quiz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20242a;
+      --muted: #697381;
+      --line: #d9e1e8;
+      --paper: #ffffff;
+      --soft: #f4f7f9;
+      --teal: #168192;
+      --teal-dark: #0f6170;
+      --coral: #e84f45;
+      --amber: #f4a72c;
+      --green: #24865a;
+      --red: #bb3b34;
+      --shadow: 0 18px 45px rgba(24, 39, 57, .13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(22, 129, 146, .08) 1px, transparent 1px),
+        linear-gradient(rgba(22, 129, 146, .08) 1px, transparent 1px),
+        #eef3f6;
+      background-size: 34px 34px;
+    }
+
+    .shell {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--coral);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--teal-dark);
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .score-pill {
+      min-width: 178px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .86);
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(24, 39, 57, .08);
+    }
+
+    .score-pill strong {
+      display: block;
+      color: var(--teal-dark);
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .score-pill span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .progress-text {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #dfe8ed;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--teal);
+      transition: width .25s ease;
+    }
+
+    .reset {
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--teal-dark);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quiz {
+      padding: 22px;
+    }
+
+    .question-card {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .number-tile {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .question h2 {
+      margin: 0 0 8px;
+      color: var(--teal-dark);
+      font-size: 20px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .question p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .answer {
+      min-height: 58px;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 750;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+
+    .answer:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .answer.correct {
+      border-color: var(--green);
+      background: #eaf6ef;
+      color: #12583b;
+    }
+
+    .answer.wrong {
+      border-color: var(--red);
+      background: #fff0ef;
+      color: #892b26;
+    }
+
+    .answer:disabled {
+      cursor: default;
+      transform: none;
+    }
+
+    .feedback {
+      min-height: 54px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: #fff7e8;
+      color: #70470b;
+      font-weight: 700;
+      line-height: 1.45;
+      visibility: hidden;
+    }
+
+    .feedback.show {
+      visibility: visible;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .next {
+      min-height: 46px;
+      min-width: 132px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--coral);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .next:disabled {
+      background: #cbd4db;
+      cursor: default;
+    }
+
+    .result {
+      display: none;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result h2 {
+      margin: 0 0 10px;
+      color: var(--teal-dark);
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 0;
+    }
+
+    .result p {
+      margin: 0 auto 18px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .result-score {
+      display: inline-grid;
+      place-items: center;
+      width: 132px;
+      height: 132px;
+      margin-bottom: 18px;
+      border: 10px solid #dcebef;
+      border-radius: 50%;
+      color: var(--teal-dark);
+      font-size: 34px;
+      font-weight: 950;
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 20px, 980px);
+        padding-top: 18px;
+      }
+
+      header,
+      .topbar,
+      .question-card {
+        grid-template-columns: 1fr;
+      }
+
+      .score-pill {
+        text-align: left;
+      }
+
+      .answers {
+        grid-template-columns: 1fr;
+      }
+
+      .number-tile {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+      }
+
+      .quiz {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="kicker">Chapter 1 - Integers</p>
+        <h1>Getting Started Quiz</h1>
+      </div>
+      <div class="score-pill" aria-live="polite">
+        <strong id="liveScore">0 / 0</strong>
+        <span>current score</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Integers quiz">
+      <div class="topbar">
+        <div>
+          <p class="progress-text" id="progressText">Question 1</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <button class="reset" type="button" id="resetButton">Start again</button>
+      </div>
+
+      <div class="quiz" id="quizArea">
+        <div class="question-card">
+          <div class="number-tile" id="questionNumber">1</div>
+          <div class="question">
+            <h2 id="questionText"></h2>
+            <p id="questionHint"></p>
+          </div>
+        </div>
+
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+
+        <div class="actions">
+          <button class="next" type="button" id="nextButton" disabled>Next</button>
+        </div>
+      </div>
+
+      <div class="result" id="resultArea">
+        <div class="result-score" id="finalScore"></div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <button class="next" type="button" id="tryAgainButton">Try again</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        text: "Find all the prime numbers less than 20.",
+        hint: "Choose the complete list.",
+        answers: ["2, 3, 5, 7, 11, 13, 17, 19", "1, 2, 3, 5, 7, 11, 13, 17", "2, 4, 6, 8, 10, 12, 14, 16, 18", "3, 5, 7, 9, 11, 13, 15, 17, 19"],
+        correct: 0
+      },
+      {
+        text: "Which two prime numbers are between 20 and 30?",
+        hint: "Look for numbers with exactly two factors.",
+        answers: ["21 and 29", "23 and 29", "23 and 27", "25 and 29"],
+        correct: 1
+      },
+      {
+        text: "Find all the factors of 18.",
+        hint: "A factor divides 18 exactly.",
+        answers: ["1, 2, 3, 6, 9, 18", "2, 3, 6, 9, 18", "1, 3, 6, 18", "1, 2, 4, 6, 9, 18"],
+        correct: 0
+      },
+      {
+        text: "Find all the 2-digit multiples of 18.",
+        hint: "Only include multiples from 10 to 99.",
+        answers: ["18, 36, 54, 72, 90", "18, 36, 54, 72, 90, 108", "36, 54, 72, 90", "12, 18, 36, 54, 72"],
+        correct: 0
+      },
+      {
+        text: "Find the highest common factor of 18 and 12.",
+        hint: "HCF means the greatest factor shared by both numbers.",
+        answers: ["3", "6", "12", "36"],
+        correct: 1
+      },
+      {
+        text: "Find the lowest common multiple of 18 and 12.",
+        hint: "LCM means the smallest number in both times tables.",
+        answers: ["6", "18", "24", "36"],
+        correct: 3
+      },
+      {
+        text: "Work out: -6 + 3",
+        hint: "Use a number line if it helps.",
+        answers: ["-9", "-3", "3", "9"],
+        correct: 1
+      },
+      {
+        text: "Work out: -6 - 3",
+        hint: "Subtracting 3 moves further left.",
+        answers: ["-9", "-3", "3", "9"],
+        correct: 0
+      },
+      {
+        text: "Work out: -6 x 3",
+        hint: "A negative times a positive is negative.",
+        answers: ["-18", "-9", "9", "18"],
+        correct: 0
+      },
+      {
+        text: "Work out: -6 ÷ 3",
+        hint: "A negative divided by a positive is negative.",
+        answers: ["-18", "-3", "-2", "2"],
+        correct: 2
+      },
+      {
+        text: "Work out: 8 + -10",
+        hint: "Adding a negative is like subtracting.",
+        answers: ["-18", "-2", "2", "18"],
+        correct: 1
+      },
+      {
+        text: "Work out: -5 - -9",
+        hint: "Subtracting a negative is like adding.",
+        answers: ["-14", "-4", "4", "14"],
+        correct: 2
+      },
+      {
+        text: "Is 49 a square number, a cube number, or both?",
+        hint: "Think about 7 x 7.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 0
+      },
+      {
+        text: "Is 27 a square number, a cube number, or both?",
+        hint: "Think about 3 x 3 x 3.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 1
+      },
+      {
+        text: "Is 1000 a square number, a cube number, or both?",
+        hint: "Think about 10 x 10 x 10.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 1
+      },
+      {
+        text: "Is 64 a square number, a cube number, or both?",
+        hint: "64 = 8 x 8 and also 4 x 4 x 4.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 2
+      },
+      {
+        text: "Is 121 a square number, a cube number, or both?",
+        hint: "Think about 11 x 11.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 0
+      },
+      {
+        text: "Is 225 a square number, a cube number, or both?",
+        hint: "Think about 15 x 15.",
+        answers: ["Square number", "Cube number", "Both", "Neither"],
+        correct: 0
+      },
+      {
+        text: "Find: √100",
+        hint: "Which number multiplied by itself gives 100?",
+        answers: ["5", "10", "20", "50"],
+        correct: 1
+      },
+      {
+        text: "Find: ∛125",
+        hint: "Which number cubed gives 125?",
+        answers: ["3", "5", "15", "25"],
+        correct: 1
+      },
+      {
+        text: "Find: √(15² - 12²)",
+        hint: "Work inside the brackets first.",
+        answers: ["3", "6", "9", "27"],
+        correct: 2
+      }
+    ];
+
+    const quizArea = document.getElementById("quizArea");
+    const resultArea = document.getElementById("resultArea");
+    const questionNumber = document.getElementById("questionNumber");
+    const questionText = document.getElementById("questionText");
+    const questionHint = document.getElementById("questionHint");
+    const answers = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextButton");
+    const resetButton = document.getElementById("resetButton");
+    const tryAgainButton = document.getElementById("tryAgainButton");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const liveScore = document.getElementById("liveScore");
+    const finalScore = document.getElementById("finalScore");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const question = questions[current];
+      answered = false;
+
+      questionNumber.textContent = current + 1;
+      questionText.textContent = question.text;
+      questionHint.textContent = question.hint;
+      progressText.textContent = `Question ${current + 1} of ${questions.length}`;
+      progressFill.style.width = `${(current / questions.length) * 100}%`;
+      liveScore.textContent = `${score} / ${current}`;
+      feedback.textContent = "";
+      feedback.classList.remove("show");
+      nextButton.disabled = true;
+      nextButton.textContent = current === questions.length - 1 ? "Finish" : "Next";
+
+      answers.innerHTML = "";
+      question.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = answer;
+        button.addEventListener("click", () => chooseAnswer(index, button));
+        answers.appendChild(button);
+      });
+    }
+
+    function chooseAnswer(index, button) {
+      if (answered) return;
+
+      const question = questions[current];
+      const buttons = Array.from(document.querySelectorAll(".answer"));
+      answered = true;
+
+      buttons.forEach((item) => {
+        item.disabled = true;
+      });
+
+      buttons[question.correct].classList.add("correct");
+
+      if (index === question.correct) {
+        score += 1;
+        feedback.textContent = "Correct.";
+      } else {
+        button.classList.add("wrong");
+        feedback.textContent = `Not quite. Correct answer: ${question.answers[question.correct]}`;
+      }
+
+      feedback.classList.add("show");
+      liveScore.textContent = `${score} / ${current + 1}`;
+      nextButton.disabled = false;
+    }
+
+    function showResult() {
+      const percent = Math.round((score / questions.length) * 100);
+      quizArea.style.display = "none";
+      resultArea.classList.add("show");
+      progressText.textContent = "Quiz complete";
+      progressFill.style.width = "100%";
+      liveScore.textContent = `${score} / ${questions.length}`;
+      finalScore.textContent = `${percent}%`;
+
+      if (percent >= 85) {
+        resultTitle.textContent = "Excellent start";
+        resultText.textContent = "You are ready to move into factors, multiples and primes.";
+      } else if (percent >= 60) {
+        resultTitle.textContent = "Good progress";
+        resultText.textContent = "Review the questions you missed, then try the first section.";
+      } else {
+        resultTitle.textContent = "Warm-up needed";
+        resultText.textContent = "Practise prime numbers, factors, multiples and negative numbers before the lesson.";
+      }
+    }
+
+    function goNext() {
+      if (current === questions.length - 1) {
+        showResult();
+        return;
+      }
+
+      current += 1;
+      renderQuestion();
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      quizArea.style.display = "block";
+      resultArea.classList.remove("show");
+      renderQuestion();
+    }
+
+    nextButton.addEventListener("click", goNext);
+    resetButton.addEventListener("click", restart);
+    tryAgainButton.addEventListener("click", restart);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
